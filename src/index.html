@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Form Pesanan Sablon</h2>
+    <form id="orderForm">
+        <input type="text" id="customerName" placeholder="Nama Pelanggan" required><br>
+        <input type="text" id="phoneNumber" placeholder="Nomor Telepon" required><br>
+        <input type="text" id="designUrl" placeholder="Link Desain (URL)" required><br>
+        <input type="number" id="quantity" placeholder="Jumlah" required><br>
+        <button type="submit">Pesan Sekarang</button>
+    </form>
+
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                customerName: document.getElementById('customerName').value,
+                phoneNumber: document.getElementById('phoneNumber').value,
+                designUrl: document.getElementById('designUrl').value,
+                quantity: parseInt(document.getElementById('quantity').value)
+            };
+
+            const response = await fetch('https://aplikasi-sablon-anda.up.railway.app/orders', { ... });
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                alert('Pesanan berhasil dibuat!');
+            } else {
+                alert('Gagal membuat pesanan.');
+            }
+        });
+    </script>
+</body>
+</html>
